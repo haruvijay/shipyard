@@ -5,9 +5,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
-// Allow this route to wait for URL data.
-export const instant = false;
-
 interface ProductPageProps {
   params: Promise<{ id: string }>;
 }
@@ -59,10 +56,11 @@ export default async function ProductPage({
       <div className="detail-card">
         <div className="detail-image">
           <Image
-            src={product.image}
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${product.image}`}
             alt={product.name}
             width={1000}
             height={1000}
+            priority
             sizes="(max-width: 800px) 90vw, 45vw"
             className="detail-product-image"
           />

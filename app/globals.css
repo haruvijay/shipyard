@@ -232,6 +232,12 @@ a {
   margin-top: 28px;
 }
 
+button.back-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .not-found {
   min-height: 75vh;
   display: flex;

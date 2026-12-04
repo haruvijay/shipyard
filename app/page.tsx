@@ -1,19 +1,8 @@
 
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
+import LazyProductSpecsGuide from "./components/LazyProductSpecsGuide";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
-
-const ProductSpecsGuide = dynamic(
-  () => import("./components/ProductSpecsGuide"),
-  {
-    loading: () => (
-      <section className="specs-guide-loading" role="status" aria-live="polite">
-        Loading product specifications...
-      </section>
-    ),
-  },
-);
 
 export const metadata: Metadata = {
   title: "Explore Products | ShipYard",
@@ -43,13 +32,17 @@ export default function Home() {
         </div>
 
         <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              priority={index === 0}
+            />
           ))}
         </div>
       </section>
 
-      <ProductSpecsGuide />
+      <LazyProductSpecsGuide />
     </main>
   );
 }
