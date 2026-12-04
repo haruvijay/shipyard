@@ -1,69 +1,55 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+
+import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import ProductCard from "./components/ProductCard";
+import { products } from "./data/products";
+
+const ProductSpecsGuide = dynamic(
+  () => import("./components/ProductSpecsGuide"),
+  {
+    loading: () => (
+      <section className="specs-guide-loading" role="status" aria-live="polite">
+        Loading product specifications...
+      </section>
+    ),
+  },
+);
+
+export const metadata: Metadata = {
+  title: "Explore Products | ShipYard",
+  description:
+    "Discover ShipYard's collection of footwear, audio, wearables, and gadgets, with details to help find your next everyday essential.",
+};
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="container">
+      <header className="hero">
+        <p className="eyebrow">THE FUTURE OF SHOPPING</p>
+        <h1>Find your next favourite thing.</h1>
+        <p>
+          Explore our collection of useful gadgets, everyday essentials,
+          and products made for your lifestyle.
+        </p>
+      </header>
+
+      <section className="catalog">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">OUR COLLECTION</p>
+            <h2>Explore products</h2>
+          </div>
+          <span>{products.length} products</span>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="product-grid">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <ProductSpecsGuide />
+    </main>
   );
 }
